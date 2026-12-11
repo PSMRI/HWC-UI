@@ -34,6 +34,7 @@ import { TmLogoutComponent } from './user-login/tm-logout/tm-logout.component';
 import {
   HttpClient,
   HttpClientModule,
+  HttpClientXsrfModule,
   HTTP_INTERCEPTORS,
 } from '@angular/common/http';
 import { MaterialModule } from './app-modules/core/material.module';
@@ -77,6 +78,10 @@ import { TrackingModule } from 'Common-UI/src/tracking';
     MatFormFieldModule,
     ReactiveFormsModule,
     HttpClientModule,
+    HttpClientXsrfModule.withOptions({
+      cookieName: 'XSRF-TOKEN',
+      headerName: 'X-XSRF-TOKEN',
+    }),
     MaterialModule,
     BrowserAnimationsModule,
     AppRoutingModule,
