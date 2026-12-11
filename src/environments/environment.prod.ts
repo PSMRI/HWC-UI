@@ -24,21 +24,23 @@
 // `ng build --env=prod` then `environment.prod.ts` will be used instead.
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
-const commonIP = 'https://amritwprdev.piramalswasthya.org/';
-const hwcIP = 'https://amritwprdev.piramalswasthya.org/';
-const tmIP = 'https://amritwprdev.piramalswasthya.org/';
-const mmuIP = 'https://amritwprdev.piramalswasthya.org/';
-const schedulerIP = 'https://amritwprdev.piramalswasthya.org/';
-const hwcUI_IP = 'https://amritwprdev.piramalswasthya.org/';
-const schedulerUI_IP = 'https://amritwprdev.piramalswasthya.org/';
-const inventoryUI_IP = 'https://amritwprdev.piramalswasthya.org/';
-const SERVER_IP = 'dataSYNCIP';
-const SWYMED_IP = '14.143.13.109';
-const adminIP = 'https://amritwprdev.piramalswasthya.org/';
-const FHIRIP = 'https://amritwprdev.piramalswasthya.org/';
-const identityIP = 'https://amritwprdev.piramalswasthya.org/';
+// Production URLs are injected at build time by scripts/ci-prebuild.js (npm run build-ci).
+// Do not hardcode hosts here.
+const commonIP = '';
+const hwcIP = '';
+const tmIP = '';
+const mmuIP = '';
+const schedulerIP = '';
+const hwcUI_IP = '';
+const schedulerUI_IP = '';
+const inventoryUI_IP = '';
+const SERVER_IP = '';
+const SWYMED_IP = '';
+const adminIP = '';
+const FHIRIP = '';
+const identityIP = '';
 const IDENTITY_API = `${identityIP}identity-api/`;
-const IP104 = 'https://amritwprdev.piramalswasthya.org/';
+const IP104 = '';
 
 // With API MAN Configuration
 // const COMMON_API_OPEN = `http://${IP}:8080/apiman-gateway/IEMR/Common/open/`;
