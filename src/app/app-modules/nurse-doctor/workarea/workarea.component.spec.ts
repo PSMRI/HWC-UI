@@ -1037,7 +1037,13 @@ describe('WorkareaComponent', () => {
           spyOn<any>(component, validator).and.returnValue(1);
           nurse[api].and.returnValue(throwingObs('boom'));
           (component as any)[method](form);
-          expect(confirmation.alert).toHaveBeenCalledWith('boom', 'error');
+          // General OPD shows a readable message instead of the raw error
+          expect(confirmation.alert).toHaveBeenCalledWith(
+            method === 'submitNurseGeneralOPDVisitDetails'
+              ? L.common.unableSave
+              : 'boom',
+            'error',
+          );
           expect(component.disableSubmitButton).toBeFalse();
         });
 
@@ -1047,6 +1053,19 @@ describe('WorkareaComponent', () => {
           expect(nurse[api]).not.toHaveBeenCalled();
         });
       });
+    });
+
+    it('shows the server message when the general OPD save fails', () => {
+      create();
+      component.beneficiary = { ageVal: 40 };
+      component.disableSubmitButton = true;
+      spyOn<any>(component, 'checkNurseRequirements').and.returnValue(1);
+      nurse.postNurseGeneralOPDVisitForm.and.returnValue(
+        throwingObs({ status: 500, error: { errorMessage: 'Invalid visit' } }),
+      );
+      (component as any).submitNurseGeneralOPDVisitDetails({ medical: true });
+      expect(confirmation.alert).toHaveBeenCalledWith('Invalid visit', 'error');
+      expect(component.disableSubmitButton).toBeFalse();
     });
   });
 
